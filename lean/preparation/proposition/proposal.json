@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $m$, let $R_m$ be the set of restricted-growth functions of length $m$, written as sequences $(f(1),\\ldots,f(m))$ of positive integers. These satisfy\n$$\nf(1)=1,\\qquad 1\\le f(j)\\le 1+\\max_{1\\le i<j} f(i)\\quad (2\\le j\\le m).\n$$",
+      "id": "restricted-growth-words",
+      "lean_fragment": "def MatharA270236F2.maxLabel (w : List ℕ) : ℕ := w.foldr max 0\n\n/-- Restricted-growth words stored with the most recent label first. -/\ndef MatharA270236F2.words : ℕ → Finset (List ℕ)\n  | 0 => {[]}\n  | n + 1 => (MatharA270236F2.words n).biUnion fun w =>\n      (Finset.Icc 1 (MatharA270236F2.maxLabel w + 1)).image fun x => x :: w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $p$, define the total number of occurrences of $p$ by\n$$\nT(m,p)=\\sum_{f\\in R_m}\\#\\{j\\in\\{1,\\ldots,m\\}: f(j)=p\\}.\n$$",
+      "id": "total-label-occurrences",
+      "lean_fragment": "def MatharA270236F2.T (n p : ℕ) : ℕ :=\n  (MatharA270236F2.words n).sum fun w => w.count p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every natural number $n>1$,\n$$\nT(n+1,n-1)=2+\\frac{n(n+1)(3n^2-5n+26)}{24}.\n$$",
+      "id": "universal-second-conjecture",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 < n →\n    MatharA270236F2.T (n + 1) (n - 1) =\n      2 + n * (n + 1) * (3 * n ^ 2 - 5 * n + 26) / 24",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The identity ranges over all $n\\in\\mathbb{N}$ with $n\\ge 2$. Each position carrying the label $n-1$ contributes one to the total over words of length $n+1$. The Lean definition counts the same words in reverse order and uses natural-number division by $24$. The numerator in the displayed quotient is divisible by the denominator on this range.",
+      "id": "range-storage-and-exact-arithmetic",
+      "lean_fragment": "def MatharA270236F2.T (n p : ℕ) : ℕ :=\n  (MatharA270236F2.words n).sum fun w => w.count p\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 < n →\n    MatharA270236F2.T (n + 1) (n - 1) =\n      2 + n * (n + 1) * (3 * n ^ 2 - 5 * n + 26) / 24",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b11ad8beb760efffd145fe7762316494564ee405",
+  "reading": {
+    "en": {
+      "contribution": "This topic formalizes the complete second conjecture with its corrected row and label indices for every natural parameter at least two. The generator records the most recent label first, and its finite sum counts every occurrence.",
+      "credit": "R. J. Mathar is credited in the OEIS entry of March 2016. The fixed Trureturing dossier attributes the correction of the left-hand indices to Alois P. Heinz on 18 March 2016. The later full formal proof is recorded in the Trureturing blueprint as the antepenultimate-label theorem.",
+      "motivation": "The restricted-growth occurrence triangle records how often a fixed positive label appears across all restricted-growth functions of a specified length. Its third entry from the end admits a proposed closed polynomial expression.",
+      "statement": "For a positive integer $m$, let $R_m$ be the set of restricted-growth functions of length $m$, written as sequences $(f(1),\\ldots,f(m))$ of positive integers. These satisfy\n$$\nf(1)=1,\\qquad 1\\le f(j)\\le 1+\\max_{1\\le i<j} f(i)\\quad (2\\le j\\le m).\n$$\nFor a positive integer $p$, define the total number of occurrences of $p$ by\n$$\nT(m,p)=\\sum_{f\\in R_m}\\#\\{j\\in\\{1,\\ldots,m\\}: f(j)=p\\}.\n$$\nProve that for every natural number $n>1$,\n$$\nT(n+1,n-1)=2+\\frac{n(n+1)(3n^2-5n+26)}{24}.\n$$",
+      "title": "Mathar’s antepenultimate-label count conjecture for OEIS A270236"
+    },
+    "zh": {
+      "contribution": "将原条目第二条猜想的完整恒等式形式化，使用更正后的行号与标签，并涵盖所有至少为二的自然数参数。有限生成器按逆序存储序列，求和统计每个标签的全部出现位置。",
+      "credit": "整数数列在线百科全书条目署名 R. J. Mathar，日期为二〇一六年三月。固定的 Trureturing 档案记载 Alois P. Heinz 于同月十八日更正了左侧索引。后续完整形式化证明由 Trureturing 的倒数第三标签计数定理给出。",
+      "motivation": "受限增长函数的标签出现次数三角阵统计固定标签在所有指定长度函数中的出现总数。本题寻求每行倒数第三项的多项式闭式。",
+      "statement": "对正整数 $m$，令 $R_m$ 为所有长度为 $m$ 的受限增长函数组成的集合。将这些函数写成正整数序列 $(f(1),\\ldots,f(m))$，它们满足\n$$\nf(1)=1,\\qquad 1\\le f(j)\\le 1+\\max_{1\\le i<j} f(i)\\quad (2\\le j\\le m).\n$$\n对正整数 $p$，记标签 $p$ 在所有这类函数中的总出现次数为\n$$\nT(m,p)=\\sum_{f\\in R_m}\\#\\{j\\in\\{1,\\ldots,m\\}: f(j)=p\\}.\n$$\n证明对每个满足 $n>1$ 的自然数 $n$，都有\n$$\nT(n+1,n-1)=2+\\frac{n(n+1)(3n^2-5n+26)}{24}.\n$$",
+      "title": "OEIS A270236 中 Mathar 的倒数第三标签计数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-161457-2A00-MatharA270236AntepenultimateLabelCount",
+  "review_scope": {
+    "boundary_cases": "The first admissible parameter is two, selecting row three and label one with source value nine. All smaller natural parameters are excluded, and the empty word initializes the generator.",
+    "correspondence": {
+      "conclusion": "The total for length one more than the parameter and label one less than the parameter equals two plus the given polynomial product divided by twenty-four.",
+      "correspondence": "The normalized frozen definitions agree with the fixed upstream definitions. The generator membership equivalence and the theorem for the corrected second conjecture establish the complete correspondence.",
+      "definitions": "The recursion starts from the empty word and prepends positive labels bounded by one plus the previous maximum. Reversal gives the exact chronological source functions, and the finite sum of counts preserves every occurrence.",
+      "hypotheses": "Word lengths and labels in the source are positive. The sole theorem hypothesis is that the natural parameter is strictly greater than one, which ensures positivity of both arguments.",
+      "reviewer": "site-review-pvPGS23AWT4h3SiGj4VN44vAClz_-ClQ0FG9dr_GmCE",
+      "scope": "The original second conjecture is independent as a stated question from the first conjecture in the same entry. The first has its own existing topic, and the later formal proof resolves the complete second conjecture.",
+      "source_statement": "The Name and Comments fields of OEIS A270236 define the occurrence triangle and its restricted-growth functions. The second conjecture in Formula is the requested corrected universal identity."
+    },
+    "dependencies": "The target imports Mathlib and defines its own generator and sum. The existing proof is the fixed upstream mathar_f2 declaration, with mem_words_iff documenting the source bridge and hnum documenting exact division.",
+    "domains": "Natural parameters at least two, positive integer labels and chronological lists of positive integers of the given finite length. The internal empty word extends the recursion.",
+    "nonvacuity": "There is a restricted-growth word of all ones for every positive length. The source table gives explicit values at the first admissible parameters.",
+    "preparer": "site-publication-b11ad8beb760efffd145fe7762316494564ee405",
+    "reviewer": "site-review-pvPGS23AWT4h3SiGj4VN44vAClz_-ClQ0FG9dr_GmCE",
+    "source_sha256": "23b7de83424eeb2f07bdfe33c0394025b49ae181673dd03fea5586be4f29b644",
+    "target_digest": "72dc1c4caf40e9829c72f00b84c034bd04e7f4cc0d58776d8886347001f3508f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS entry A270236, Formula field, second conjecture.",
+    "path": "README.md",
+    "prior_credit": "R. J. Mathar posed the conjecture. The fixed Trureturing dossier credits Alois P. Heinz with correcting its left-hand indices in revision twenty-two on 18 March 2016. The Trureturing blueprint records the later formal proof.",
+    "revision": "b11ad8beb760efffd145fe7762316494564ee405",
+    "sha256": "23b7de83424eeb2f07bdfe33c0394025b49ae181673dd03fea5586be4f29b644"
+  },
+  "source_digest": "23b7de83424eeb2f07bdfe33c0394025b49ae181673dd03fea5586be4f29b644",
+  "sources": {
+    "README.md": {
+      "sha256": "23b7de83424eeb2f07bdfe33c0394025b49ae181673dd03fea5586be4f29b644"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef MatharA270236F2.maxLabel (w : List ℕ) : ℕ := w.foldr max 0\n\n/-- Restricted-growth words stored with the most recent label first. -/\ndef MatharA270236F2.words : ℕ → Finset (List ℕ)\n  | 0 => {[]}\n  | n + 1 => (MatharA270236F2.words n).biUnion fun w =>\n      (Finset.Icc 1 (MatharA270236F2.maxLabel w + 1)).image fun x => x :: w\n\ndef MatharA270236F2.T (n p : ℕ) : ℕ :=\n  (MatharA270236F2.words n).sum fun w => w.count p\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 < n →\n    MatharA270236F2.T (n + 1) (n - 1) =\n      2 + n * (n + 1) * (3 * n ^ 2 - 5 * n + 26) / 24\n",
+    "state": "preparing",
+    "target_digest": "72dc1c4caf40e9829c72f00b84c034bd04e7f4cc0d58776d8886347001f3508f"
+  },
+  "target_id": "proposition"
+}
