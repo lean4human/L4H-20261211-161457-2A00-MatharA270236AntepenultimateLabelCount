@@ -24,6 +24,30 @@
           "value": "该猜想给出一个多项式闭式，用来计算在某一固定长度的所有受限增长函数中，比该长度小二的标签一共出现多少次。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admissible parameter is two, selecting row three and label one with source value nine. All smaller natural parameters are excluded, and the empty word initializes the generator.",
+        "correspondence": {
+          "conclusion": "The total for length one more than the parameter and label one less than the parameter equals two plus the given polynomial product divided by twenty-four.",
+          "correspondence": "The normalized frozen definitions agree with the fixed upstream definitions. The generator membership equivalence and the theorem for the corrected second conjecture establish the complete correspondence.",
+          "definitions": "The recursion starts from the empty word and prepends positive labels bounded by one plus the previous maximum. Reversal gives the exact chronological source functions, and the finite sum of counts preserves every occurrence.",
+          "hypotheses": "Word lengths and labels in the source are positive. The sole theorem hypothesis is that the natural parameter is strictly greater than one, which ensures positivity of both arguments.",
+          "reviewer": "site-review-pvPGS23AWT4h3SiGj4VN44vAClz_-ClQ0FG9dr_GmCE",
+          "scope": "The original second conjecture is independent as a stated question from the first conjecture in the same entry. The first has its own existing topic, and the later formal proof resolves the complete second conjecture.",
+          "source_statement": "The Name and Comments fields of OEIS A270236 define the occurrence triangle and its restricted-growth functions. The second conjecture in Formula is the requested corrected universal identity."
+        },
+        "dependencies": "The target imports Mathlib and defines its own generator and sum. The existing proof is the fixed upstream mathar_f2 declaration, with mem_words_iff documenting the source bridge and hnum documenting exact division.",
+        "domains": "Natural parameters at least two, positive integer labels and chronological lists of positive integers of the given finite length. The internal empty word extends the recursion.",
+        "evidence": {
+          "audit_sha256": "1b1b39ce48d05cc9583812f46dde9c5b8a4917421c3719969ee07b1a549a7413",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5ef25cc7935bd57d1befee3dce37cdbcb910620e46d6a5751f5919a6fa9981df"
+        },
+        "nonvacuity": "There is a restricted-growth word of all ones for every positive length. The source table gives explicit values at the first admissible parameters.",
+        "preparer": "site-publication-b11ad8beb760efffd145fe7762316494564ee405",
+        "reviewer": "site-review-pvPGS23AWT4h3SiGj4VN44vAClz_-ClQ0FG9dr_GmCE",
+        "source_sha256": "23b7de83424eeb2f07bdfe33c0394025b49ae181673dd03fea5586be4f29b644",
+        "target_digest": "72dc1c4caf40e9829c72f00b84c034bd04e7f4cc0d58776d8886347001f3508f"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "b11ad8beb760efffd145fe7762316494564ee405",
         "sha256": "23b7de83424eeb2f07bdfe33c0394025b49ae181673dd03fea5586be4f29b644"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "72dc1c4caf40e9829c72f00b84c034bd04e7f4cc0d58776d8886347001f3508f"
     }
   }
