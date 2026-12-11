@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length zero is an internal singleton containing the empty list. The length-one generator is the singleton list containing one, matching the first-position rule.",
+      "clause": "restricted-growth-words",
+      "conclusion": "The generator contains exactly the source restricted-growth functions after reversal, with the specified length and no multiplicity from duplicate witnesses.",
+      "definitions": "The maximum is folded from zero. The recursive finite generator prepends each allowed positive label, so reversing its lists gives the chronological functions in the source.",
+      "dependencies": "The fixed upstream generator is identical after renaming. Its declaration mem_words_iff explicitly establishes the source predicate in both directions.",
+      "hypotheses": "The first generated label must be one because the empty maximum is zero. Subsequent choices include both endpoints of the positive interval.",
+      "nonvacuity": "The all-ones sequence exists at every positive length and belongs to the generator, so the source family is nonempty.",
+      "quantifiers": "For every positive length the source ranges over all sequences of that length, and every position after the first obeys the indicated bounds.",
+      "scope_and_credit": "The Name and Comments fields of Mathar OEIS A270236 supply the definition. The fixed Blueprint provides a later formal correspondence lemma.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a label is missing from a word its contribution is zero. The source length-two example has three total occurrences of label one and one of label two.",
+      "clause": "total-label-occurrences",
+      "conclusion": "The inner position cardinality equals List.count, and the outer sum over distinct words equals the total occurrence count in the source triangle.",
+      "definitions": "The finite sum uses List.count on each generated list. Each position of the chosen label contributes one and reversal preserves that count.",
+      "dependencies": "The preceding generator correspondence transports the sum along the bijection given by reversal. The definition of the total in the fixed module is the same after renaming.",
+      "hypotheses": "The word length and label are positive in the source. In the target they arise from a natural parameter at least two, so both positivity requirements hold.",
+      "nonvacuity": "Repeated labels contribute repeatedly. For the source example the word consisting of two ones contributes twice, and the word consisting of one and two contributes once.",
+      "quantifiers": "For each positive length and positive label, the source sums over all words and all positions of the fixed label in each word.",
+      "scope_and_credit": "Mathar gives the occurrence interpretation in the Name field and the length-two example. The Blueprint definition of the total records the formal counting implementation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least admitted parameter is two, giving the length-three row and label one, whose value is nine in the OEIS table. Parameters zero and one are outside the conjecture.",
+      "clause": "universal-second-conjecture",
+      "conclusion": "The left indices, additive constant, two polynomial factors, quadratic coefficients and denominator match the second Formula conjecture. The target takes the positive equality direction.",
+      "definitions": "The first argument of the total is the parameter plus one. The second is the parameter minus one, so the selected label is two below the row length.",
+      "dependencies": "The source definition bridge and the fixed theorem mathar_f2 have the identical recursive total and arithmetic statement. The theorem covers the whole parameter range.",
+      "hypotheses": "The strict bound on the parameter is the full explicit source restriction. No upper bound, extra combinatorial condition, or additional hypothesis is imposed.",
+      "nonvacuity": "Every integer at least two is admitted. The length-three example and the nonempty generated families establish that this is a genuine universal count identity.",
+      "quantifiers": "The second Formula conjecture asserts the identity for every natural parameter strictly greater than one, exactly the binder and implication in the target.",
+      "scope_and_credit": "The original external conjecture is the second Formula line of R. J. Mathar entry A270236. Blueprint Theorem One dot Seven supplies the later proof. The separately posed first conjecture has its own permanent topic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the lower endpoint two the label is one, the numerator is one hundred sixty-eight, the quotient is seven, and the total is nine. The denominator is a fixed positive integer.",
+      "clause": "range-storage-and-exact-arithmetic",
+      "conclusion": "The displayed quotient is exact on the admitted range. The fixed proof contains the numerator identity giving twenty-four times a natural-number expression, which supports the README arithmetic interpretation.",
+      "definitions": "The total uses reverse-chronological lists with the same occurrence multiplicity. The polynomial and quotient are interpreted in natural-number arithmetic.",
+      "dependencies": "The proof of mathar_f2 records hnum at lines 636 through 647, giving the exact multiple of twenty-four. The earlier source bridge establishes the reverse-storage interpretation.",
+      "hypotheses": "On the admitted range the label is positive, and three times the square of the parameter is at least five times the parameter, so natural subtraction agrees with ordinary subtraction.",
+      "nonvacuity": "The natural range includes every integer from two onward and the finite word family is nonempty there. The counting formula has an actual positive instance in the source table.",
+      "quantifiers": "The assumptions restate the universal range as every natural number at least two and refer to every occurrence of the selected label.",
+      "scope_and_credit": "These assumptions clarify Mathar original formula and the formal representation. The exact division is justified by the later fixed proof, with credit kept in the prior-solution reference.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5ef25cc7935bd57d1befee3dce37cdbcb910620e46d6a5751f5919a6fa9981df",
+  "repository": "lean4human/L4H-20261211-161457-2A00-MatharA270236AntepenultimateLabelCount",
+  "reviewer_operation": "site-review-pvPGS23AWT4h3SiGj4VN44vAClz_-ClQ0FG9dr_GmCE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete frozen original statement and assumptions have been checked against the Name, Comments, Formula and Example fields of the external OEIS entry. All positive-label growth constraints, the total over every occurrence, the corrected row and label indices, the universal natural-number range, and the complete polynomial equality are present. The fixed source bridge and numerator identity establish the representation and exact quotient. The first conjecture has a distinct row, formula and permanent topic. Both the original conjecture and the later full formal proof are cited in their respective roles.",
+  "source_digest": "23b7de83424eeb2f07bdfe33c0394025b49ae181673dd03fea5586be4f29b644",
+  "target_id": "proposition"
+}
