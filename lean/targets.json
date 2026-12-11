@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-161457-2A00-MatharA270236AntepenultimateLabelCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $m$, let $R_m$ be the set of restricted-growth functions of length $m$, written as sequences $(f(1),\\ldots,f(m))$ of positive integers. These satisfy\n$$\nf(1)=1,\\qquad 1\\le f(j)\\le 1+\\max_{1\\le i<j} f(i)\\quad (2\\le j\\le m).\n$$\nFor a positive integer $p$, define the total number of occurrences of $p$ by\n$$\nT(m,p)=\\sum_{f\\in R_m}\\#\\{j\\in\\{1,\\ldots,m\\}: f(j)=p\\}.\n$$\nProve that for every natural number $n>1$,\n$$\nT(n+1,n-1)=2+\\frac{n(n+1)(3n^2-5n+26)}{24}.\n$$",
+          "title": "Mathar’s antepenultimate-label count conjecture for OEIS A270236",
+          "value": "The conjecture gives a closed polynomial expression for the total number of appearances of the label two below the word length, across all restricted-growth functions of that length."
+        },
+        "zh": {
+          "statement": "对正整数 $m$，令 $R_m$ 为所有长度为 $m$ 的受限增长函数组成的集合。将这些函数写成正整数序列 $(f(1),\\ldots,f(m))$，它们满足\n$$\nf(1)=1,\\qquad 1\\le f(j)\\le 1+\\max_{1\\le i<j} f(i)\\quad (2\\le j\\le m).\n$$\n对正整数 $p$，记标签 $p$ 在所有这类函数中的总出现次数为\n$$\nT(m,p)=\\sum_{f\\in R_m}\\#\\{j\\in\\{1,\\ldots,m\\}: f(j)=p\\}.\n$$\n证明对每个满足 $n>1$ 的自然数 $n$，都有\n$$\nT(n+1,n-1)=2+\\frac{n(n+1)(3n^2-5n+26)}{24}.\n$$",
+          "title": "OEIS A270236 中 Mathar 的倒数第三标签计数猜想",
+          "value": "该猜想给出一个多项式闭式，用来计算在某一固定长度的所有受限增长函数中，比该长度小二的标签一共出现多少次。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "OEIS entry A270236, Formula field, second conjecture.",
+        "path": "README.md",
+        "prior_credit": "R. J. Mathar posed the conjecture. The fixed Trureturing dossier credits Alois P. Heinz with correcting its left-hand indices in revision twenty-two on 18 March 2016. The Trureturing blueprint records the later formal proof.",
+        "revision": "b11ad8beb760efffd145fe7762316494564ee405",
+        "sha256": "23b7de83424eeb2f07bdfe33c0394025b49ae181673dd03fea5586be4f29b644"
+      },
+      "state": "preparing",
+      "target_digest": "72dc1c4caf40e9829c72f00b84c034bd04e7f4cc0d58776d8886347001f3508f"
+    }
+  }
 }
